@@ -2,80 +2,223 @@ import Image from "next/image";
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-gradient-to-b from-zinc-100 via-zinc-50 to-white font-sans dark:from-black dark:via-zinc-950 dark:to-black">
-      <main className="flex min-h-screen w-full max-w-4xl flex-col items-center justify-between py-20 px-6 sm:px-16 text-center sm:text-left">
-        
-        {/* HEADER */}
-        <header className="flex w-full items-center justify-between mb-12">
-          <h1 className="text-3xl font-bold text-zinc-900 dark:text-zinc-50">
-            🎧 Mi Música
-          </h1>
-          <nav className="flex gap-6 text-sm text-zinc-600 dark:text-zinc-400">
-            <a href="#about" className="hover:text-zinc-900 dark:hover:text-zinc-200">Sobre mí</a>
-            <a href="#music" className="hover:text-zinc-900 dark:hover:text-zinc-200">Escuchar</a>
-            <a href="#contact" className="hover:text-zinc-900 dark:hover:text-zinc-200">Contacto</a>
-          </nav>
-        </header>
+    <div className="min-h-screen bg-black text-white">
+      
+      {/* NAVEGACIÓN */}
+      <nav className="fixed top-0 w-full bg-black/90 backdrop-blur-sm z-50 border-b border-zinc-800">
+        <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+          <h1 className="text-2xl font-bold">🎧 Mi Música</h1>
+          <div className="flex gap-6 text-sm">
+            <a href="#sobre-mi" className="hover:text-pink-500 transition">Sobre mí</a>
+            <a href="#escuchar" className="hover:text-pink-500 transition">Escuchar</a>
+            <a href="#galeria" className="hover:text-pink-500 transition">Galería</a>
+            <a href="#contacto" className="hover:text-pink-500 transition">Contacto</a>
+          </div>
+        </div>
+      </nav>
 
-        {/* HERO */}
-        <section className="flex flex-col items-center sm:items-start gap-6">
-          <h2 className="text-4xl sm:text-5xl font-extrabold leading-tight text-zinc-900 dark:text-zinc-50">
-            Un sabio no enseña con palabras, <br />
+      {/* HERO SECTION */}
+      <section className="min-h-screen flex items-center justify-center px-6 pt-20">
+        <div className="max-w-4xl text-center">
+          <h2 className="text-5xl md:text-7xl font-bold mb-6">
+            Un sabio no enseña con palabras,<br />
             enseña con <span className="text-pink-600">Cumbias</span> 🎵
           </h2>
-          <p className="max-w-lg text-lg text-zinc-600 dark:text-zinc-400">
+          <p className="text-xl text-zinc-400 mb-8 max-w-2xl mx-auto">
             Bienvenido a mi espacio musical. Aquí puedes explorar mis últimas creaciones, 
-            descubrir mi estilo y escuchar mis canciones fácilmente desde cualquier dispositivo.
+            descubrir mi estilo y escuchar mis canciones desde cualquier dispositivo.
           </p>
-
-          <div className="flex flex-col sm:flex-row gap-4 mt-4">
-            <a
-              href="#music"
-              className="rounded-full bg-pink-600 px-6 py-3 text-white font-medium hover:bg-pink-700 transition-colors"
+          <div className="flex gap-4 justify-center">
+            <a 
+              href="#escuchar" 
+              className="bg-pink-600 hover:bg-pink-700 px-8 py-4 rounded-full font-semibold transition"
             >
               🎶 Escuchar Ahora
             </a>
-            <a
-              href="#about"
-              className="rounded-full border border-zinc-300 px-6 py-3 text-zinc-800 dark:text-zinc-200 dark:border-zinc-700 hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-colors"
+            <a 
+              href="#sobre-mi" 
+              className="border border-zinc-700 hover:bg-zinc-900 px-8 py-4 rounded-full font-semibold transition"
             >
               Saber más
             </a>
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* MUSIC SECTION */}
-        <section id="music" className="w-full mt-24 flex flex-col items-center sm:items-start">
-          <h3 className="text-2xl font-semibold text-zinc-900 dark:text-zinc-50 mb-6">
-            Últimos Lanzamientos
-          </h3>
-          <div className="flex flex-col sm:flex-row gap-8 w-full justify-center">
-            {/* Tarjeta de canción */}
-            <div className="flex flex-col items-center sm:items-start gap-3 bg-zinc-100 dark:bg-zinc-900 p-6 rounded-xl w-full sm:w-1/2">
-              <Image
-                src="/album-cover.jpg" // reemplaza con tu imagen
-                alt="Portada del álbum"
-                width={400}
-                height={400}
-                className="rounded-lg object-cover"
-              />
-              <h4 className="text-xl font-semibold text-zinc-900 dark:text-zinc-50">Mi Primera Cumbia</h4>
-              <audio controls className="w-full mt-2">
-                <source src="/mi-cumbia.mp3" type="audio/mpeg" />
-                Tu navegador no soporta el reproductor de audio.
-              </audio>
+      {/* BIOGRAFÍA */}
+      <section id="sobre-mi" className="py-20 px-6 bg-zinc-900">
+        <div className="max-w-4xl mx-auto">
+          <h3 className="text-4xl font-bold mb-8 text-center">Sobre mí</h3>
+          <div className="grid md:grid-cols-2 gap-12 items-center">
+            <div>
+              <div className="w-full h-96 bg-zinc-800 rounded-2xl flex items-center justify-center">
+                <span className="text-6xl">🎤</span>
+              </div>
+            </div>
+            <div>
+              <p className="text-lg text-zinc-300 mb-4">
+                Soy un artista apasionado por la música que fusiona ritmos tradicionales 
+                con sonidos modernos. Mi objetivo es llevar la cumbia a nuevos horizontes 
+                y conectar con personas de todo el mundo.
+              </p>
+              <p className="text-lg text-zinc-300 mb-6">
+                Con más de 5 años de experiencia en la industria musical, he tenido la 
+                oportunidad de colaborar con grandes artistas y presentarme en escenarios 
+                importantes de Latinoamérica.
+              </p>
+              <div className="flex gap-4">
+                <a href="https://instagram.com" target="_blank" className="bg-pink-600 hover:bg-pink-700 p-3 rounded-full transition">
+                  📷 Instagram
+                </a>
+                <a href="https://spotify.com" target="_blank" className="bg-green-600 hover:bg-green-700 p-3 rounded-full transition">
+                  🎵 Spotify
+                </a>
+                <a href="https://youtube.com" target="_blank" className="bg-red-600 hover:bg-red-700 p-3 rounded-full transition">
+                  ▶️ YouTube
+                </a>
+              </div>
             </div>
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* CONTACT */}
-        <footer id="contact" className="mt-24 text-center sm:text-left w-full border-t border-zinc-200 dark:border-zinc-800 pt-8">
-          <p className="text-zinc-600 dark:text-zinc-400">
-            © {new Date().getFullYear()} Tu Nombre — Sígueme en{" "}
-            <a href="https://instagram.com" target="_blank" className="text-pink-600 hover:underline">Instagram</a>
+      {/* ÚLTIMOS LANZAMIENTOS */}
+      <section id="escuchar" className="py-20 px-6">
+        <div className="max-w-6xl mx-auto">
+          <h3 className="text-4xl font-bold mb-12 text-center">Últimos Lanzamientos</h3>
+          <div className="grid md:grid-cols-3 gap-8">
+            {/* Canción 1 */}
+            <div className="bg-zinc-900 rounded-2xl overflow-hidden hover:scale-105 transition">
+              <div className="h-64 bg-zinc-800 flex items-center justify-center">
+                <span className="text-6xl">🎵</span>
+              </div>
+              <div className="p-6">
+                <h4 className="text-xl font-bold mb-2">Mi Cumbia Favorita</h4>
+                <p className="text-zinc-400 mb-4">2024</p>
+                <audio controls className="w-full">
+                  <source src="/mi-cumbia.mp3" type="audio/mpeg" />
+                  Tu navegador no soporta el reproductor de audio.
+                </audio>
+              </div>
+            </div>
+
+            {/* Canción 2 */}
+            <div className="bg-zinc-900 rounded-2xl overflow-hidden hover:scale-105 transition">
+              <div className="h-64 bg-zinc-800 flex items-center justify-center">
+                <span className="text-6xl">🎶</span>
+              </div>
+              <div className="p-6">
+                <h4 className="text-xl font-bold mb-2">Ritmo Latino</h4>
+                <p className="text-zinc-400 mb-4">2024</p>
+                <audio controls className="w-full">
+                  <source src="/ritmo-latino.mp3" type="audio/mpeg" />
+                  Tu navegador no soporta el reproductor de audio.
+                </audio>
+              </div>
+            </div>
+
+            {/* Canción 3 */}
+            <div className="bg-zinc-900 rounded-2xl overflow-hidden hover:scale-105 transition">
+              <div className="h-64 bg-zinc-800 flex items-center justify-center">
+                <span className="text-6xl">🎼</span>
+              </div>
+              <div className="p-6">
+                <h4 className="text-xl font-bold mb-2">Noche de Fiesta</h4>
+                <p className="text-zinc-400 mb-4">2023</p>
+                <audio controls className="w-full">
+                  <source src="/noche-fiesta.mp3" type="audio/mpeg" />
+                  Tu navegador no soporta el reproductor de audio.
+                </audio>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* GALERÍA DE FOTOS Y VIDEOS */}
+      <section id="galeria" className="py-20 px-6 bg-zinc-900">
+        <div className="max-w-6xl mx-auto">
+          <h3 className="text-4xl font-bold mb-12 text-center">Galería</h3>
+          
+          {/* Videos */}
+          <div className="mb-16">
+            <h4 className="text-2xl font-semibold mb-6">Videos</h4>
+            <div className="grid md:grid-cols-2 gap-6">
+              <div className="aspect-video bg-zinc-800 rounded-xl flex items-center justify-center">
+                <span className="text-4xl">▶️ Video 1</span>
+              </div>
+              <div className="aspect-video bg-zinc-800 rounded-xl flex items-center justify-center">
+                <span className="text-4xl">▶️ Video 2</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Fotos */}
+          <div>
+            <h4 className="text-2xl font-semibold mb-6">Fotos</h4>
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+              {[1, 2, 3, 4, 5, 6, 7, 8].map((num) => (
+                <div key={num} className="aspect-square bg-zinc-800 rounded-xl flex items-center justify-center hover:scale-105 transition">
+                  <span className="text-3xl">📸</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* FORMULARIO DE CONTACTO */}
+      <section id="contacto" className="py-20 px-6">
+        <div className="max-w-2xl mx-auto">
+          <h3 className="text-4xl font-bold mb-8 text-center">Contáctame</h3>
+          <p className="text-center text-zinc-400 mb-12">
+            ¿Tienes alguna pregunta o quieres colaborar? Escríbeme
           </p>
-        </footer>
-      </main>
+          <form className="space-y-6">
+            <div>
+              <label className="block mb-2 font-semibold">Nombre</label>
+              <input 
+                type="text" 
+                className="w-full px-4 py-3 bg-zinc-900 border border-zinc-800 rounded-lg focus:border-pink-600 focus:outline-none"
+                placeholder="Tu nombre"
+              />
+            </div>
+            <div>
+              <label className="block mb-2 font-semibold">Email</label>
+              <input 
+                type="email" 
+                className="w-full px-4 py-3 bg-zinc-900 border border-zinc-800 rounded-lg focus:border-pink-600 focus:outline-none"
+                placeholder="tu@email.com"
+              />
+            </div>
+            <div>
+              <label className="block mb-2 font-semibold">Mensaje</label>
+              <textarea 
+                rows={5}
+                className="w-full px-4 py-3 bg-zinc-900 border border-zinc-800 rounded-lg focus:border-pink-600 focus:outline-none"
+                placeholder="Escribe tu mensaje aquí..."
+              />
+            </div>
+            <button 
+              type="submit"
+              className="w-full bg-pink-600 hover:bg-pink-700 py-4 rounded-lg font-bold transition"
+            >
+              Enviar Mensaje
+            </button>
+          </form>
+        </div>
+      </section>
+
+      {/* FOOTER */}
+      <footer className="py-12 px-6 border-t border-zinc-800 text-center text-zinc-400">
+        <p>© {new Date().getFullYear()} Mi Música - Todos los derechos reservados</p>
+        <div className="flex gap-6 justify-center mt-4">
+          <a href="https://instagram.com" target="_blank" className="hover:text-pink-500">Instagram</a>
+          <a href="https://spotify.com" target="_blank" className="hover:text-pink-500">Spotify</a>
+          <a href="https://youtube.com" target="_blank" className="hover:text-pink-500">YouTube</a>
+        </div>
+      </footer>
+
     </div>
   );
 }
